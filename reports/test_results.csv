@@ -1,0 +1,18 @@
+test,result,detail
+No duplicate card_id in cards,PASS,duplicates=0
+No duplicate merchant_id in merchants,PASS,duplicates=0
+No duplicate transaction_id in transactions,PASS,duplicates=0
+No missing values in cards,PASS,missing=0
+No missing values in merchants,PASS,missing=0
+No missing values in transactions,PASS,missing=0
+amount is more than 0,PASS,
+hour is 0 to 23,PASS,
+is_fraud is 0 or 1,PASS,
+"channel is Online, POS or Unknown",PASS,
+credit_limit is more than 0,PASS,
+Row count: Python equals SQL,PASS,python=60438 sql=60438
+Total amount: Python equals SQL,PASS,python=146371606.79 sql=146371606.79
+Fraud count: Python equals SQL,PASS,python=667 sql=667
+Every payment has a row in dim_card,PASS,unmatched=0
+Every payment has a row in dim_merchant,PASS,unmatched=0
+Every payment has a row in dim_date,PASS,unmatched=0
