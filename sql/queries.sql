@@ -1,4 +1,6 @@
 -- name: q1_overall_summary
+-- Question: How many payments are there, and how many are fraud?
+-- Oracle: no change needed.
 SELECT
     COUNT(*) AS total_payments,
     SUM(is_fraud) AS fraud_payments,
@@ -8,6 +10,8 @@ SELECT
 FROM fact_transaction;
 
 -- name: q2_fraud_by_category
+-- Question: Which shop category has the highest fraud rate?
+-- Oracle: no change needed.
 SELECT
     m.merchant_category,
     COUNT(*) AS payments,
@@ -19,6 +23,8 @@ GROUP BY m.merchant_category
 ORDER BY fraud_rate_pct DESC;
 
 -- name: q3_fraud_by_card_type
+-- Question: Which card type has the highest fraud rate?
+-- Oracle: no change needed.
 SELECT
     c.card_type,
     COUNT(*) AS payments,
@@ -30,6 +36,8 @@ GROUP BY c.card_type
 ORDER BY fraud_rate_pct DESC;
 
 -- name: q4_fraud_by_channel
+-- Question: Is fraud more common Online or at POS?
+-- Oracle: no change needed.
 SELECT
     channel,
     COUNT(*) AS payments,
@@ -41,6 +49,8 @@ GROUP BY channel
 ORDER BY fraud_rate_pct DESC;
 
 -- name: q5_monthly_trend
+-- Question: How does fraud change from month to month? (uses LAG)
+-- Oracle: no change needed. LAG works the same way.
 SELECT
     year,
     month,
@@ -56,6 +66,9 @@ FROM (
 ORDER BY year, month;
 
 -- name: q6_fraud_by_time_of_day
+-- Question: At what time of day is fraud most common? (uses CASE)
+-- Oracle: before 23ai, GROUP BY cannot use the name time_of_day,
+-- so repeat the whole CASE expression in GROUP BY.
 SELECT
     CASE
         WHEN hour BETWEEN 0 AND 5 THEN '1 Night (0-5)'
@@ -71,6 +84,9 @@ GROUP BY time_of_day
 ORDER BY time_of_day;
 
 -- name: q7_home_city_vs_away
+-- Question: Is fraud more common outside the home city?
+-- Oracle: before 23ai, GROUP BY cannot use the name where_paid,
+-- so repeat the whole CASE expression in GROUP BY.
 SELECT
     CASE WHEN f.city = c.home_city THEN 'Home city' ELSE 'Other city' END AS where_paid,
     COUNT(*) AS payments,
