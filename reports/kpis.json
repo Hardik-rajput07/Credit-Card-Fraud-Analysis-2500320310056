@@ -1,0 +1,12 @@
+{
+  "total_payments": 60438,
+  "total_amount": 146371606.79,
+  "fraud_payments": 667,
+  "fraud_rate_pct": 1.1,
+  "fraud_amount": 13126744.27,
+  "fraud_amount_share_pct": 8.97,
+  "avg_fraud_amount": 19680.28,
+  "avg_normal_amount": 2229.26,
+  "night_fraud_rate_pct": 16.22,
+  "day_fraud_rate_pct": 0.84
+}
