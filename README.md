@@ -59,4 +59,4 @@ Details are in docs/dataset.md and docs/data_dictionary.md.
 - Results come from synthetic data, so they may not be true for real banks
 
 ## Demo link
-ADD YOUR DEMO LINK HERE
+Demo video: demo/Demo_video.mp4 (dashboard walkthrough). Screenshots: reports/dashboard.png and the powerbi folder.
